@@ -327,7 +327,7 @@ ACTIONS = [
 # ── Wallet processor ─────────────────────────────────────────────────────────
 def process_wallet(idx: int):
     pk      = PRIVATE_KEYS[idx]
-    proxy   = PROXIES[idx % len(PROXIES)]
+    proxy   = PROXIES[idx % len(PROXIES)] if PROXIES else None
     w3      = make_w3()   # RPC always direct — proxies only for browser
     acc     = Account.from_key(pk)
     tag     = f"[w{idx+1:02d} {acc.address[:8]}]"
